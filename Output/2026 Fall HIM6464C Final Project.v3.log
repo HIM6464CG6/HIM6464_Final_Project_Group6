@@ -1,0 +1,1034 @@
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ NOTE: ODS statements in the SAS Studio environment may disable some output features.
+ 69         
+ 70         /*************************************************************************/
+ 71         /* HIM 6464C Final Project                                               */
+ 72         /* Evidence-Based Quality Improvement Analytics Project                  */
+ 73         /*************************************************************************/
+ 74         
+ 75         /* Name(s): */"Stacey Varga, Andraya Helmus, and Cheyenne Nixon"
+                          __________________________________________________
+                          180
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 76         /* Group #: */"6"
+ 77         /* GitHub URL: */https://"github.com/HIM6464CG6/HIM6464_Final_Project_Group6"
+ 78         /* Research Question: */"Are rural patients less likely than urban patients to be up-to-date on breast
+ 79         cancer screening after adjusting for age, insurance type, annual wellness
+ 80         visits, and no-show history?"
+ 81         
+ 82         /*************************************************************************/
+ 83         /* LIBNAME STATEMENT                                                     */
+ 84         /*************************************************************************/
+ 85         
+ 86         libname mydata "/home/u64156339";
+ 
+ 87         
+ 88         /*************************************************************************/
+ 89         /* ODS HTML SETUP                                                       */
+ 90         /*************************************************************************/
+ 91         
+ 92         ods graphics on;
+ 93         ods html path="..."
+ 94         file="Final_Project.html"
+ 95         style=htmlblue;
+ NOTE: Writing HTML Body file: Final_Project.html
+ ERROR: Physical file does not exist, /pbr/biconfig/940/Lev1/SASApp/.../Final_Project.html.
+ ERROR: No body file. HTML output will not be created.
+ 96         
+ 97         title;
+ 98         footnote;
+ 99         
+ 100        /*************************************************************************/
+ 101        /* PART 1: RESEARCH QUESTION                                         */
+ 102        /*************************************************************************/
+ 103        ods escapechar='^';
+ 104        
+ 105        ods text = "^{style [fontweight=bold fontsize=14pt color=darkblue]
+ 106        Research Question}";
+ 107        
+ 108        ods text = "^{style [fontsize=12pt color=black]
+ 109        Are rural patients less likely than urban patients to be up-to-date on breast
+ 110        cancer screening after adjusting for age, insurance type, annual wellness
+ 111        visits, and no-show history?
+ 112        }";
+ 113        
+ 114        ods text = " ";
+ 115        
+ 116        ods text = "^{style [fontweight=bold fontsize=14pt color=darkblue]
+ 117        Hypothesis}";
+ 118        
+ 119        ods text = "^{style [fontsize=12pt color=black]
+ 120        Rural patients are less likely than urban patients to be up-to-date on breast
+ 121        cancer screening after adjusting for age, insurance type, annual wellness
+ 122        visits, and no-show history.
+ 123        }";
+ 124        
+ 125        /*************************************************************************/
+ 126        /* PART 2: ANALYSIS                                                     */
+ 127        /*************************************************************************/
+ 128        ods text = " ";  /* one blank line */
+ 129        ods text = "^{style [fontweight=bold fontsize=14pt color=darkblue]
+ 130        Method}";
+ 131        
+ 132        ods text = "^{style [fontsize=12pt color=black]
+ 133        Prior to statistical analysis, the dataset was reviewed to assess data quality,
+ 134        completeness, and consistency. Variable distributions and missing values were
+ 135        examined to identify potential data quality issues.
+ 136        }";
+ 137        
+ 138        
+ 139        /*************************************************************************/
+ 140        /* TABLE 1: DESCRIPTIVE ANALYSIS                                        */
+ 141        /*************************************************************************/
+ 142        ods text = " ";  /* one blank line */
+ 143        
+ 144        ods text = "^{style [fontweight=bold fontsize=14pt just=center color=darkblue]
+ 145        Table 1. Study Population Characteristics}";
+ 146        
+ 147        proc freq data=mydata.bc;
+ NOTE: Data file MYDATA.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 148            tables
+ 149                Rural_Urban
+ 150                Insurance
+ 151                Age
+ 152                No_Show_History
+ 153                Annual_Wellness_Visit
+ 154                Up_To_Date_Screening;
+ 155        run;
+ 
+ NOTE: There were 500 observations read from the data set MYDATA.BC.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.08 seconds
+       user cpu time       0.08 seconds
+       system cpu time     0.00 seconds
+       memory              1581.10k
+       OS Memory           25508.00k
+       Timestamp           12/09/2026 12:20:24 AM
+       Step Count                        53  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     124
+       Page Swaps                        0
+       Voluntary Context Switches        19
+       Involuntary Context Switches      5
+       Block Input Operations            0
+       Block Output Operations           664
+       
+ 
+ 156        
+ 157        /*************************************************************************/
+ 158        /* GRAPH 1                                                              */
+ 159        /*************************************************************************/
+ 160        ods text = " ";  /* one blank line */
+ 161        
+ 162        ods text = "^{style [fontweight=bold fontsize=14pt just=center color=darkblue]
+ 163        Figure 1:Breast Cancer Screening Status by Rural and Urban Residence";
+ 164        
+ 165        
+ 166        proc sgplot data=mydata.bc;
+ NOTE: Data file MYDATA.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 167            vbar Rural_Urban /
+ 168                group=Up_To_Date_Screening
+ 169                groupdisplay=cluster
+ 170                stat=percent
+ 171                datalabel;
+ 172        
+ 173            yaxis label="Percent of Patients";
+ 174            xaxis label="Residence";
+ 175        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.09 seconds
+       user cpu time       0.04 seconds
+       system cpu time     0.01 seconds
+       memory              8603.31k
+       OS Memory           31784.00k
+       Timestamp           12/09/2026 12:20:24 AM
+       Step Count                        54  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     2179
+       Page Swaps                        0
+       Voluntary Context Switches        189
+       Involuntary Context Switches      2
+       Block Input Operations            0
+       Block Output Operations           496
+       
+ NOTE: There were 500 observations read from the data set MYDATA.BC.
+ 
+ 176        
+ 177        
+ 178        /*************************************************************************/
+ 179        /* GRAPH 2                                                              */
+ 180        /*************************************************************************/
+ 181        
+ 182        ods text = " ";  /* one blank line */
+ 183        
+ 184        ods text = "^{style [fontweight=bold fontsize=14pt just=center color=darkblue]
+ 185        Figure 2: Breast Cancer Screening Status by Insurance Type";
+ 186        
+ 187        proc sgplot data=mydata.bc;
+ NOTE: Data file MYDATA.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 188            vbar Insurance /
+ 189                group=Up_To_Date_Screening
+ 190                groupdisplay=cluster
+ 191                stat=percent
+ 192                datalabel;
+ 193        
+ 194            yaxis label="Percent of Patients";
+ 195            xaxis label="Insurance Type";
+ 196        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.07 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              2398.12k
+       OS Memory           32164.00k
+       Timestamp           12/09/2026 12:20:24 AM
+       Step Count                        55  Switch Count  3
+       Page Faults                       0
+       Page Reclaims                     639
+       Page Swaps                        0
+       Voluntary Context Switches        204
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           384
+       
+ NOTE: There were 500 observations read from the data set MYDATA.BC.
+ 
+ 197        
+ 198        /*************************************************************************/
+ 199        /* CRUDE LOGISTIC REGRESSION                                            */
+ 200        /*************************************************************************/
+ 201        
+ 202        ods text = " ";  /* one blank line */
+ 203        
+ 204        ods text = "^{style [fontweight=bold fontsize=14pt just=center color=darkblue]
+ 205        Crude Logistics Regression";
+ 206        
+ 207        proc logistic data=mydata.bc descending;
+ NOTE: Data file MYDATA.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 208            class Rural_Urban (ref='Urban') / param=ref;
+ 209            model Up_To_Date_Screening = Rural_Urban;
+ 210            oddsratio Rural_Urban;
+ 211        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set MYDATA.BC.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.24 seconds
+       user cpu time       0.11 seconds
+       system cpu time     0.01 seconds
+       memory              5892.42k
+       OS Memory           34360.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        56  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     1023
+       Page Swaps                        0
+       Voluntary Context Switches        331
+       Involuntary Context Switches      5
+       Block Input Operations            0
+       Block Output Operations           472
+       
+ 
+ 212        ods text ='<h1 style="text-align:left;color:darkblue">Crude Logistic Regression Results</h1>';
+ 213        
+ 214        ods text ='<p style="text-align:left;">
+ 215        A crude logistic regression analysis was conducted to examine the association between rural residence and up-to-date
+ 215      ! breast cancer screening status. Rural patients had significantly lower odds of being up-to-date on breast cancer
+ 215      ! screening compared with urban patients (OR = 0.623, 95% CI: 0.408-0.952, p = 0.0287). Because the odds ratio was less
+ 215      ! than 1, rural patients had approximately 37.7% lower odds of being current with recommended breast cancer screening
+ 215      ! guidelines. The association was statistically significant because the 95% confidence interval did not include 1.0 and the
+ 215      !  p-value was less than 0.05. These findings suggest that rural residence may be associated with lower screening
+ 215      ! compliance and support further evaluation using an adjusted logistic regression model.
+ 216        <p>';
+ 217        
+ 218        /*************************************************************************/
+ 219        /* ADJUSTED LOGISTIC REGRESSION                                         */
+ 220        /*************************************************************************/
+ 221        
+ 222        ods text = " ";  /* one blank line */
+ 223        
+ 224        ods text = "^{style [fontweight=bold fontsize=14pt just=center color=darkblue]
+ 225        Adjusted Logistics Regression";
+ 226        
+ 227        proc logistic data=mydata.bc descending;
+ NOTE: Data file MYDATA.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 228            class Rural_Urban (ref='Urban')
+ 229                  Insurance (ref='Commercial')
+ 230                  Annual_Wellness_Visit (ref='No')
+ 231                  / param=ref;
+ 232        
+ 233            model Up_To_Date_Screening =
+ 234                  Rural_Urban
+ 235                  Age
+ 236                  Insurance
+ 237                  Annual_Wellness_Visit
+ 238                  No_Show_History;
+ 239        
+ 240            oddsratio Rural_Urban;
+ 241            oddsratio Age;
+ 242            oddsratio No_Show_History;
+ 243        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set MYDATA.BC.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.24 seconds
+       user cpu time       0.13 seconds
+       system cpu time     0.01 seconds
+       memory              5082.57k
+       OS Memory           34360.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        57  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     856
+       Page Swaps                        0
+       Voluntary Context Switches        379
+       Involuntary Context Switches      3
+       Block Input Operations            0
+       Block Output Operations           536
+       
+ 
+ 244        ods text = '<h1 style="text-align:left;color:darkblue">Adjusted Logistic Regression Results</h1>';
+ 245        
+ 246        ods text = '<p style="text-align:left;">An adjusted logistic regression analysis was conducted to evaluate factors
+ 246      ! associated with being up-to-date on breast cancer screening while controlling for age, insurance type, annual wellness
+ 246      ! visit status, and no-show history. Rural residence remained a statistically significant predictor of screening status.
+ 246      ! Rural patients had 40.0% lower odds of being up-to-date on breast cancer screening compared with urban patients (AOR =
+ 246      ! 0.600, 95% CI: 0.389-0.924, p = 0.0205). Patients who completed an annual wellness visit had significantly greater odds
+ 246      ! of being up-to-date on screening than those who did not (AOR = 1.562, 95% CI: 1.004-2.431, p = 0.0478). No-show history
+ 246      ! was also significantly associated with screening status, with each increase in no-show history associated with lower odds
+ 246      !  of being up-to-date on screening (AOR = 0.739, 95% CI: 0.564-0.968, p = 0.0281). Age and insurance type were not
+ 246      ! statistically significant predictors in the adjusted model. These findings suggest that geographic location, annual
+ 246      ! wellness visits, and appointment adherence are important factors influencing breast cancer screening compliance.</p>';
+ 247        
+ 248        /*************************************************************************/
+ 249        /* PART 3: EHR DATA VALIDITY                                         */
+ 250        /*************************************************************************/
+ 251        ods text = " ";  /* one blank line */
+ 252        ods text = "^{style [fontweight=bold fontsize=14pt color=darkblue]
+ 253        EHR Validity Assessment}";
+ 254        
+ 255        ods text = "^{style [fontsize=12pt color=black]
+ 256        The breast cancer screening dataset contains several variables that are likely to be captured accurately within the
+ 256      ! electronic health record (EHR), including patient age, insurance type, clinic identifier, annual wellness visit
+ 256      ! completion, and appointment no-show history because these data are routinely collected during registration and scheduling
+ 256      !  processes. In contrast, variables related to screening outcomes and care coordination, such as follow-up completion,
+ 256      ! prior imaging availability, callback requirements, imaging record completeness, and up-to-date screening status, may be
+ 256      ! more vulnerable to incomplete documentation or missing information. Ehsani-Moghaddam et al. (2021) note that data quality
+ 256      !  depends on factors such as completeness, accuracy, consistency, and timeliness, and deficiencies in any of these areas
+ 256      ! can negatively affect research validity and organizational decision-making. Several important breast cancer screening
+ 256      ! factors are not included in the dataset, such as family history, breast density, genetic risk factors, socioeconomic
+ 256      ! status, transportation barriers, patient preferences, and detailed screening histories. Gianfrancesco and Goldstein
+ 256      ! (2021) further note that EHR-based studies are often limited by missing measurements, missing healthcare encounters, and
+ 256      ! incomplete capture of social determinants of health. These limitations introduce the potential for information bias, a
+ 256      ! systematic error that occurs when exposures or outcomes are measured inaccurately. For example, patients who completed
+ 256      ! mammography screening outside the health system may be incorrectly classified as not up-to-date if external records are
+ 256      ! unavailable in the EHR. Such misclassification could result in underestimation of screening rates and reduce the validity
+ 256      !  of organizational quality reports.
+ 257        
+ 258        Several additional threats to validity may affect the findings. Nearly one-quarter of patients had prior imaging
+ 258      ! performed outside the health system, and a portion of records lacked complete imaging documentation. Missing external
+ 258      ! encounters may contribute to selection bias because EHR-derived analyses are limited to information contained within the
+ 258      ! health system and connected data sources. Patients who receive screening or follow-up care outside the organization may
+ 258      ! be represented differently than patients whose care occurs entirely within the system. Rural patients may be particularly
+ 258      !  affected because barriers such as travel distance, provider shortages, and fragmented care increase the likelihood that
+ 258      ! services occur outside the organization's EHR (Sprague et al., 2021). Missing prior imaging can also increase callback
+ 258      ! rates because radiologists may be unable to compare current findings with previous studies, resulting in unnecessary
+ 258      ! repeat imaging, increased healthcare costs, and additional patient anxiety. The Harvard Risk Management Foundation case
+ 258      ! study described how an automated EHR reporting error resulted in an 18-month delay in breast cancer diagnosis after
+ 258      ! abnormal mammography findings were incorrectly communicated as normal, demonstrating how EHR inaccuracies can directly
+ 258      ! contribute to patient harm. Missing follow-up information or incomplete imaging records could similarly delay diagnosis
+ 258      ! and obscure abnormal findings. In addition, residual confounding may still exist because important factors influencing
+ 258      ! screening behavior, such as socioeconomic status, transportation access, health literacy, family history, and other
+ 258      ! breast cancer risk factors, were not included in the dataset. Although the adjusted logistic regression model controlled
+ 258      ! for age, insurance type, annual wellness visits, and no-show history, unmeasured confounders may continue to influence
+ 258      ! the observed relationship between rural residence and screening completion. Therefore, while the analyses provide useful
+ 258      ! information regarding breast cancer screening performance and potential disparities, the findings should be interpreted
+ 258      ! cautiously because information bias, selection bias, and residual confounding may affect the validity of EHR-derived
+ 258      ! quality measures and organizational decision-making.}";
+ NOTE: The quoted string currently being processed has become more than 2000 bytes long.  You might have unbalanced quotation marks.
+ 259        
+ 260        
+ 261        /*************************************************************************/
+ 262        /* PART 4: EXECUTIVE RECOMMENDATION                                  */
+ 263        /*************************************************************************/
+ 264        
+ 265        ods text = " ";  /* one blank line */
+ 266        
+ 267        ods text = '^S={fontweight=bold fontsize=14pt color=darkblue just=l}
+ 268        Executive Recommendation';
+ 269        
+ 270        ods text = '^S={fontweight=bold fontsize=12pt color=darkblue just=l}
+ 271        1. Summary of Findings';
+ 272        
+ 273        ods text = '^S={fontsize=12pt just=l color=black}
+ 274        Our consulting team was hired by organizational leadership of a healthcare facility to evaluate breast cancer screening
+ 274      ! rates among rural and urban patients and identify quality improvement opportunities. Our primary research question is:
+ 274      ! "Are rural patients less likely than urban patients to be up-to-date on breast cancer screening after adjusting for age,
+ 274      ! insurance type, annual wellness visits, and missed appointments?" Along with the Executive Recommendation, a Literature
+ 274      ! Review was conducted using the following articles as a basis:';
+ 275        
+ 276        ods text = " ";  /* one blank line */
+ 277        
+ 278        ods text = '^S={fontsize=12pt just=l color=black}
+ 279        • Sprague, B. L., Ahern, T. P., Herschorn, S. D., Sowden, M., Weaver, D. L., & Wood, M. E. (2021). Identifying key
+ 279      ! barriers to effective breast cancer control in rural settings. Preventive Medicine, 152(Pt 2), Article 106741.';
+ 280        
+ 281        ods text = '^S={fontsize=12pt just=l color=black}
+ 282        • MacCready, J. C. (2025). Delayed breast cancer diagnosis due to automated EHR report error. CRICO Harvard Risk
+ 282      ! Management Foundation.';
+ 283        
+ 284        ods text = " ";
+ 285        
+ 286        ods text = '^S={fontsize=12pt just=l color=black}
+ 287        Major findings from our analysis revealed that while 52.4% of urban patients are up to date with their breast cancer
+ 287      ! screening, only 24.0% of rural patients are up to date. Patients with commercial insurance had much higher rates of being
+ 287      !  up to date with breast cancer screening at 39.2%. Commercial insurance represented the majority of insurance coverage,
+ 287      ! accounting for 49.2% of the selected patient population.
+ 288        
+ 289        A crude logistic regression was performed to determine whether geographic location is associated with patient adherence
+ 289      ! to screening guidelines. Results showed that rural patients had 37.7% lower odds of being up to date with recommended
+ 289      ! screening guidelines compared with urban patients. Similarly, the adjusted odds ratio demonstrated that rural patients
+ 289      ! had 40.0% lower odds of being up to date on screening after controlling for covariates.
+ 290        
+ 291        Patients who completed annual wellness visits had greater odds of being up to date on breast cancer screening. A history
+ 291      ! of missed appointments was associated with lower odds of being up to date with screening. After accounting for all
+ 291      ! variables, the team concluded that geographic location, completion of annual wellness visits, and appointment adherence
+ 291      ! are significant contributors to lower breast cancer screening adherence among rural patients.
+ 292        
+ 293        A major limitation of the EHR-derived data was that 75% of records for prior imaging availability were categorized as
+ 293      ! "Not Applicable," representing a substantial amount of unknown information. Additionally, family medical history was not
+ 293      ! captured. Breast cancer has a strong genetic component, and evaluating family history would allow for more accurate
+ 293      ! identification of high-risk patients in addition to those identified through age-based screening guidelines
+ 293      ! (Tomlinson-Hansen SE, Budh DP, Vadakekut ES, 2024).
+ 294        
+ 295        Although the analysis focused on patients aged 40-74 years, individuals with a family history of breast cancer may be
+ 295      ! recommended to begin screening as early as age 25 in some circumstances (Tomlinson-Hansen SE, Budh DP, Vadakekut ES,
+ 295      ! 2024). Therefore, the team strongly recommends implementation of a structured medical history questionnaire to identify
+ 295      ! patients with a family history of breast cancer and support earlier screening interventions.';ods text = " ";
+ NOTE: The quoted string currently being processed has become more than 2000 bytes long.  You might have unbalanced quotation marks.
+ 296        
+ 297        /* Create Recommendation Intervention table data */
+ 298        data interventions;
+ 299        length Intervention $100 Evidence $800 Benefit $400;
+ 300        
+ 301        Intervention='Health Information Exchange (HIE) and Interoperability Improvements';
+ 302        Evidence='Utilizing an EHR with standard interoperability allows patient data to be exchanged faster and more seamlessly
+ 302      ! between providers in separate facilities, reducing wait times for results and follow-up care.';
+ 303        Benefit='Improved communication between providers and timely exchange of patient records to aid in care coordination.';
+ 304        output;
+ 305        
+ 306        Intervention='Patient Navigators in a Rural Setting';
+ 307        Evidence='Patient navigators are able to assist with connecting patients with specialists, care coordination, and can
+ 307      ! arrange transportation if needed.';
+ 308        Benefit='Increased follow-up rates among rural patients and improved communication between the patient and the clinic.';
+ 309        output;
+ 310        
+ 311        Intervention='Mobile Imaging Units';
+ 312        Evidence='Rural patients often have to travel further for care and may have a lower number of clinics and imaging
+ 312      ! facilities in their area. These factors can limit adherence to screening guidelines and hinder a patient''s access to
+ 312      ! care.';
+ 313        Benefit='Improved rates of up-to-date breast cancer screening among rural populations and timely follow-up appointments.'
+ 313      ! ;
+ 314        output;
+ 315        run;
+ 
+ NOTE: The data set WORK.INTERVENTIONS has 3 observations and 3 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              673.42k
+       OS Memory           32420.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        58  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     83
+       Page Swaps                        0
+       Voluntary Context Switches        11
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 316        
+ 317        /* Table Title */
+ 318        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 319        2. Recommended Interventions";
+ 320        
+ 321        ods text="^S={fontstyle=italic fontsize=10pt just=l}
+ 322        Table 2.1 - See Appendix";
+ 323        
+ 324        /* Table */
+ 325        proc report data=interventions nowd
+ 326            style(report)=[frame=box rules=all cellspacing=0]
+ 327            style(header)=[background=lightgray fontweight=bold just=center]
+ 328            style(column)=[fontsize=10pt just=center vjust=m];
+ 329        
+ 330        column Intervention Evidence Benefit;
+ 331        
+ 332        define Intervention / display
+ 333            "Intervention"
+ 334            style(column)=[cellwidth=2.0in];
+ 335        
+ 336        define Evidence / display
+ 337            "Evidence Supporting Recommendation"
+ 338            style(column)=[cellwidth=2.3in];
+ 339        
+ 340        define Benefit / display
+ 341            "Expected Benefit"
+ 342            style(column)=[cellwidth=2.3in];
+ 343        
+ 344        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.INTERVENTIONS.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.01 seconds
+       memory              6454.56k
+       OS Memory           37796.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        59  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     381
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           56
+       
+ 
+ 345        /*-------------------------------------------------------*/
+ 346        /* 3. Data Infrastructure Recommendations                */
+ 347        /*-------------------------------------------------------*/
+ 348        
+ 349        ods text=" ";
+ 350        
+ 351        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 352        3. Data Infrastructure Recommendations";
+ 353        
+ 354        ods text="^S={fontsize=12pt just=l color=black}
+ 355        Population health dashboards and equity analytics are recommended due to the link between screening rates and Social
+ 355      ! Determinants of Health (SDOH). These tools help identify geographic areas with low screening adherence or incomplete
+ 355      ! follow-ups. Due to the data demonstrating low screening adherence among rural populations, these tools would be valuable
+ 355      ! assets to boost rates of breast cancer screening.
+ 356        
+ 357        The team also recommends that the facility work on interoperability capabilities to link primary care, imaging centers,
+ 357      ! and specialists to decrease the time it takes for records to be exchanged.";
+ 358        
+ 359        
+ 360        /*-------------------------------------------------------*/
+ 361        /* 4. Measuring Success                                  */
+ 362        /*-------------------------------------------------------*/
+ 363        
+ 364        ods text=" ";
+ 365        
+ 366        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 367        4. Measuring Success";
+ 368        
+ 369        ods text="^S={fontstyle=italic fontsize=11pt just=l}
+ 370        Table 4.1";
+ 371        
+ 372        /* Create table dataset */
+ 373        
+ 374        data success_metrics;
+ 375        length Metric $100 WhyMatters $500 DesiredDirection $500;
+ 376        
+ 377        Metric='Rural Screening Rates';
+ 378        WhyMatters='The analysis showed that rural populations had significantly lower rates of up-to-date breast cancer
+ 378      ! screening when compared to urban populations.';
+ 379        DesiredDirection='Increased rates of up-to-date breast cancer screening for rural populations.';
+ 380        output;
+ 381        
+ 382        Metric='Timely Follow-Up Post Imaging';
+ 383        WhyMatters='Timely follow-up keeps the patient informed of their test results and allows them to seek additional
+ 383      ! treatment if necessary.';
+ 384        DesiredDirection='Increased rates of timely treatment and helps prevent poor patient outcomes.';
+ 385        output;
+ 386        
+ 387        Metric='Screening Equity';
+ 388        WhyMatters='Rural populations were found to have significantly lower rates of up-to-date breast cancer screening and
+ 388      ! wellness visits.';
+ 389        DesiredDirection='Increased adherence to recommended breast cancer screening guidelines and wellness visit rates with a
+ 389      ! decrease in missed appointments among rural populations.';
+ 390        output;
+ 391        
+ 392        run;
+ 
+ NOTE: The data set WORK.SUCCESS_METRICS has 3 observations and 3 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              672.59k
+       OS Memory           32676.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        60  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     78
+       Page Swaps                        0
+       Voluntary Context Switches        15
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 393        
+ 394        /* Create Data InfractureTable */
+ 395        
+ 396        proc report data=success_metrics nowd
+ 397            style(report)=[frame=box rules=all cellspacing=0]
+ 398            style(header)=[background=lightgray fontweight=bold just=center]
+ 399            style(column)=[fontsize=10pt just=center vjust=m];
+ 400        
+ 401        column Metric WhyMatters DesiredDirection;
+ 402        
+ 403        define Metric / display
+ 404            "Metric"
+ 405            style(column)=[cellwidth=2.0in];
+ 406        
+ 407        define WhyMatters / display
+ 408            "Why It Matters"
+ 409            style(column)=[cellwidth=2.0in];
+ 410        
+ 411        define DesiredDirection / display
+ 412            "Desired Direction"
+ 413            style(column)=[cellwidth=2.0in];
+ 414        
+ 415        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.SUCCESS_METRICS.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              6452.82k
+       OS Memory           37796.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        61  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     362
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ 416        
+ 417        
+ 418        /*-------------------------------------------------------*/
+ 419        /* 5. Final Recommendation                               */
+ 420        /*-------------------------------------------------------*/
+ 421        
+ 422        ods text=" ";
+ 423        
+ 424        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 425        5. Final Recommendation";
+ 426        
+ 427        ods text="^S={fontsize=12pt just=l color=black}
+ 428        The team recommends that organizational resources be invested in automatic patient reminders, mobile imaging units, and
+ 428      ! interoperability improvements. A study conducted in 2024 evaluated whether bulk test ordering and text message reminders
+ 428      ! could boost response rates from patients who were overdue for mammograms (Mehta et al., 2024).
+ 429        
+ 430        The patient population who received these interventions showed an increase in screening completion. Leadership can
+ 430      ! implement a similar strategy to decrease rates of missed screening opportunities and improve patient follow-up among
+ 430      ! rural patients.";
+ 431        
+ 432        /*-------------------------------------------------------*/
+ 433        /* AI Evaluation                                         */
+ 434        /*-------------------------------------------------------*/
+ 435        
+ 436        ods text = " ";  /* one blank line */
+ 437        
+ 438        ods text="^S={fontweight=bold fontsize=14pt just=center}
+ 439        AI Evaluation";
+ 440        
+ 441        ods text=" ";
+ 442        
+ 443        ods text="^S={fontsize=12pt just=l}
+ 444        Microsoft Copilot Prompt and Response";
+ 445        
+ 446        ods text=" ";
+ 447        
+ 448        ods
+ 448      ! text='^S={fontsize=12pt just=l colo=black}
+ WARNING 1-322: Assuming the symbol COLOR was misspelled as colo.
+ 449        AI Prompt: "Recommend three evidence-based interventions to improve breast cancer screening in rural areas. At least one
+ 449      ! intervention must focus on improving data quality, interoperability, follow-up processes, or another health informatics
+ 449      ! function. For each intervention describe:"';
+ 450        
+ 451        ods text="^S={fontsize=12pt just=l color=black}
+ 452        • Intervention Evidence";
+ 453        
+ 454        ods text="^S={fontsize=12pt just=l color=black}
+ 455        • Supporting Recommendation";
+ 456        
+ 457        ods text="^S={fontsize=12pt just=l color=black}
+ 458        • Expected Benefit";
+ 459        
+ 460        ods text=" ";
+ 461        
+ 462        ods text="^S={fontstyle=italic fontsize=12pt just=center}
+ 463        Original AI Generated Output";
+ 464        
+ 465        ods text=" ";
+ 466        
+ 467        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 468        1. Mobile Mammography Programs";
+ 469        
+ 470        //* Create AI Evaluation Table *//
+            __
+            180
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 471        
+ 472        data ai_eval;
+ 
+ 473        length Component $40 Description $1000;
+            ______
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 474        
+ 475        Component='Intervention';
+            _________
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 476        Description='Deploy mobile mammography units to rural communities through partnerships with hospitals, public health
+            ___________
+            180
+ 476      ! agencies, and community organizations. Mobile units travel to underserved locations and provide onsite screening
+ 476      ! services.';
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 477        output;
+            ______
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 478        
+ 479        Component='Evidence Supporting Recommendation';
+            _________
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 480        Description='Research has consistently shown that mobile mammography programs increase screening participation among
+            ___________
+            180
+ 480      ! women in rural and medically underserved areas by reducing transportation barriers, travel time, and geographic
+ 480      ! isolation. The American Cancer Society and multiple rural health studies have reported improved screening rates when
+ 480      ! mammography services are brought directly to communities.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 481        output;
+            ______
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 482        
+ 483        Component='Expected Benefit';
+            _________
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 484        Description='Increased access to breast cancer screening, higher screening adherence, earlier detection of breast cancer,
+            ___________
+            180
+ 484      !  and reduced disparities between rural and urban populations. Mobile units are particularly beneficial for women who lack
+ 484      !  reliable transportation or live far from imaging centers.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 485        output;
+            ______
+            180
+ 
+ ERROR 180-322: Statement is not valid or it is used out of proper order.
+ 
+ 486        
+ 487        run;
+ 488        
+ 489        /* Generate Table */
+ 490        
+ 491        proc report data=ai_eval nowd
+ ERROR: File WORK.AI_EVAL.DATA does not exist.
+ 492            style(report)=[frame=box rules=all cellspacing=0]
+ 493            style(header)=[background=lightgray fontweight=bold just=center]
+ 494            style(column)=[fontsize=10pt just=left];
+ 495        
+ 496        column Component Description;
+ 497        
+ 498        define Component / display
+ 499            "Component"
+ 500            style(column)=[cellwidth=1.5in fontweight=bold];
+ 501        
+ 502        define Description / display flow
+ 503            "Description"
+ 504            style(column)=[cellwidth=4.5in];
+ 505        
+ 506        run;
+ 
+ NOTE: The SAS System stopped processing this step because of errors.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              232.35k
+       OS Memory           32416.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        62  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     14
+       Page Swaps                        0
+       Voluntary Context Switches        0
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 507        ods text=" ";
+ 508        
+ 509        ods text="^S={fontweight=bold fontsize=11pt just=l}
+ 510        2. Patient Navigation and Follow-Up Management Programs";
+ 511        
+ 512        /* Create table data */
+ 513        
+ 
+ 
+ 514        data ai_eval2;
+ 515        length Component $40 Description $1000;
+ 516        
+ 517        Component='Intervention';
+ 518        Description='Implement patient navigator programs in which trained nurses, community health workers, or care coordinators
+ 518      !  assist patients with scheduling mammograms, overcoming barriers to care, understanding results, and completing
+ 518      ! recommended follow-up testing.';
+ 519        output;
+ 520        
+ 521        Component='Evidence Supporting Recommendation';
+ 522        Description='Numerous studies have demonstrated that patient navigation significantly improves breast cancer screening
+ 522      ! rates and follow-up completion after abnormal findings. Navigation programs are especially effective in rural populations
+ 522      !  where patients often encounter healthcare access challenges and fragmented care systems.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 523        output;
+ 524        
+ 525        Component='Expected Benefit';
+ 526        Description='Higher screening completion rates, reduced missed appointments, improved patient engagement, faster
+ 526      ! diagnostic follow-up after abnormal mammograms, and decreased likelihood that patients are lost to follow-up. This can
+ 526      ! contribute to earlier diagnosis and improved treatment outcomes.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 527        output;
+ 528        
+ 529        run;
+ 
+ NOTE: The data set WORK.AI_EVAL2 has 3 observations and 2 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              672.15k
+       OS Memory           32676.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        63  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     78
+       Page Swaps                        0
+       Voluntary Context Switches        11
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 530        
+ 531        /* Generate Table */
+ 532        
+ 533        proc report data=ai_eval2 nowd
+ 534            style(report)=[frame=box rules=all cellspacing=0]
+ 535            style(header)=[background=lightgray fontweight=bold just=center]
+ 536            style(column)=[fontsize=10pt just=left];
+ 537        
+ 538        column Component Description;
+ 539        
+ 540        define Component / display
+ 541            "Component"
+ 542            style(column)=[cellwidth=1.5in fontweight=bold];
+ 543        
+ 544        define Description / display flow
+ 545            "Description"
+ 546            style(column)=[cellwidth=4.5in];
+ 547        
+ 548        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.AI_EVAL2.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              6456.35k
+       OS Memory           37796.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        64  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     361
+       Page Swaps                        0
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           320
+       
+ 
+ 549        
+ 550        ods text=" ";
+ 551        
+ 552        ods text="^S={fontweight=bold fontsize=11pt just=l}
+ 553        3. Health Information Exchange (HIE) and Electronic Reminder Systems";
+ 554        
+ 555        /* Create table data */
+ 556        
+ 557        data ai_eval3;
+ 558        length Component $40 Description $1000;
+ 559        
+ 560        Component='Intervention';
+ 561        Description='Strengthen health informatics infrastructure by integrating electronic health records (EHRs), health
+ 561      ! information exchanges (HIEs), and clinical decision support tools that identify women due for screening, generate
+ 561      ! reminders, track abnormal results, and monitor completion of follow-up care.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 562        output;
+ 563        
+ 564        Component='Evidence Supporting Recommendation';
+ 565        Description='Studies have found that EHR-based reminder systems and interoperable health information exchanges improve
+ 565      ! preventive screening rates and care coordination. Clinical decision support alerts help providers identify eligible
+ 565      ! patients, while interoperable systems improve data accuracy, reduce duplicate records, and support timely communication
+ 565      ! of results across healthcare organizations.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 566        output;
+ 567        
+ 568        Component='Expected Benefit';
+ 569        Description='Improved data quality and interoperability, more accurate identification of women needing screening,
+ 569      ! enhanced tracking of abnormal mammogram results, fewer patients lost during follow-up, better population health
+ 569      ! management, and improved continuity of care across rural healthcare settings.';
+ NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+ 570        output;
+ 571        
+ 572        run;
+ 
+ NOTE: The data set WORK.AI_EVAL3 has 3 observations and 2 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              686.18k
+       OS Memory           32676.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        65  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     78
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 573        
+ 574        /* Generate Table */
+ 575        
+ 576        proc report data=ai_eval3 nowd
+ 577            style(report)=[frame=box rules=all cellspacing=0]
+ 578            style(header)=[background=lightgray fontweight=bold just=center]
+ 579            style(column)=[fontsize=10pt just=left];
+ 580        
+ 581        column Component Description;
+ 582        
+ 583        define Component / display
+ 584            "Component"
+ 585            style(column)=[cellwidth=1.5in fontweight=bold];
+ 586        
+ 587        define Description / display flow
+ 588            "Description"
+ 589            style(column)=[cellwidth=4.5in];
+ 590        
+ 591        run;
+ 
+ NOTE: There were 3 observations read from the data set WORK.AI_EVAL3.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              6448.81k
+       OS Memory           37796.00k
+       Timestamp           12/09/2026 12:20:25 AM
+       Step Count                        66  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     361
+       Page Swaps                        0
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ 592        
+ 593        
+ 594        /*-------------------------------------------------------*/
+ 595        /* Summary                                               */
+ 596        /*-------------------------------------------------------*/
+ 597        
+ 598        ods text=" ";
+ 599        
+ 600        ods text="^S={fontweight=bold fontsize=12pt just=l}
+ 601        Summary";
+ 602        
+ 603        ods text="^S={fontsize=12pt just=l color=black}
+ 604        These three evidence-based interventions address key barriers to breast cancer screening in rural areas:";
+ 605        
+ 606        ods text="^S={fontsize=12pt just=l color=black}
+ 607        1. Mobile mammography units improve physical access to screening.";
+ 608        
+ 609        ods text="^S={fontsize=12pt just=l color=black}
+ 610        2. Patient navigation programs improve screening participation and follow-up completion.";
+ 611        
+ 612        ods text="^S={fontsize=12pt just=l color=black}
+ 613        3. Health information exchange and EHR reminder systems strengthen data quality, interoperability, and care coordination
+ 613      ! while ensuring timely follow-up of abnormal findings.";
+ 614        
+ 615        ods text=" ";
+ 616        
+ 617        ods text="^S={fontsize=12pt just=l color=black}
+ 618        Together, these interventions can increase screening rates, promote earlier breast cancer detection, and reduce rural
+ 618      ! health disparities.";
+ 619        /*************************************************************************/
+ 620        /* CLOSE ODS                                                            */
+ 621        /*************************************************************************/
+ 622        
+ 623        ods html close;
+ 624        
+ 625        
+ 626        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 636        
